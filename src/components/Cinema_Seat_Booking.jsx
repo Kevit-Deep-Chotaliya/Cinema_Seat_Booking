@@ -1,0 +1,76 @@
+import { useMemo } from "react";
+
+const CinemaSeatBooking = ({
+    layout = {
+        rows: 8,
+        seatsPerRow: 12,
+        aislePosition: 5,
+    },
+    seatTypes = {
+        regular: { name: "Regular", price: 150, rows: [0, 1, 2] },
+        premium: { name: "Premium", price: 250, rows: [3, 4, 5] },
+        VIP: { name: "VIP", price: 350, rows: [6, 7] }
+    },
+    bookedSeats = [],
+    currency = "$",
+    onBookingComplete = () => { },
+    title = "Cinema Hall Booking",
+    subTitle = "Select your preferred seats",
+}) => {
+
+    const getSeatType = () => {
+       //seat type logic based on row
+    }
+
+    const initializeSeats = useMemo(() => {
+        const seats = [];
+
+        for (let row = 0; row < layout.rows; row++) {
+            const seatRow = [];
+            const seatType = getSeatType(row);
+
+            for (let seat = 0; seat < layout.seatsPerRow; seat++) {
+                const seatID = `${String.fromCharCode(65 + row)}${seat + 1}`;
+            }
+        }
+    }, [layout, bookedSeats, seatTypes])
+    const [seats, setSeats] = useState(initializeSeats);
+
+    
+    return (
+        <div className="w-full min-h-screen p-4 bg-gray-50">
+
+            {/* title */}
+            <div className="max-w-6xl mx-auto bg-white rounded-lg shadow-lg p-6">
+                <h1 className="text-2xl lg:text-3xl font-bold text-center mb-2 text-gray-800">
+                    {title}
+                </h1>
+                <p className="text-center text-gray-600 mb-6">
+                    {subTitle}
+                </p>
+
+                {/* screen */}
+                <div className="mb-8">
+                    <div className="w-full h-4 bg-gradient-to-r from-gray-300 via-gray-400 to-gray-300
+                rounded mb-2 shadow-inner"/>
+                    <p className="text-center text-sm text-gray-500 font-medium">SCREEN</p>
+                </div>
+            </div>
+
+            {/* seat map */}
+            <div className="mb-8 overflow-x-auto">
+                <div className="flex flex-col items-center min-w-max ">
+                    {
+
+                    }
+                </div>
+            </div>
+
+            {/* legend */}
+            {/* summary */}
+            {/* Book button */}
+        </div>
+    )
+}
+
+export default CinemaSeatBooking

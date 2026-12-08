@@ -1,10 +1,11 @@
 import './App.css'
+import CinemaSeatBooking from './components/Cinema_Seat_Booking'
 
 function App() {
   return (
     <>
       <div>
-        Cinema-Seat-Booking
+        <CinemaSeatBooking />
       </div>
     </>
   )
