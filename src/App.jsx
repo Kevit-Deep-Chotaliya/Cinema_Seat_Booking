@@ -20,6 +20,8 @@ function App() {
 
           bookedSeats={["C2", "C4", "B1", "B4", "B8"]}
 
+          onBookingComplete={(Booking) => console.log(Booking)}
+
         />
       </div>
     </>
