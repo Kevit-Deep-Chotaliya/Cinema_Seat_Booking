@@ -63,7 +63,7 @@ const CinemaSeatBooking = ({
             seats.push(seatRow);
         }
         return seats;
-    }, [layout, bookedSeats, seatTypegreen])
+    }, [layout, bookedSeats, seatTypes])
 
     const [seats, setSeats] = useState(initializeSeats);
     const [selectedSeats, setSelectedSeats] = useState([]);
@@ -79,6 +79,8 @@ const CinemaSeatBooking = ({
             pink: "bg-pink-100 border-pink-300 text-pink-800 hover:bg-pink-200",
             gray: "bg-gray-100 border-gray-300 text-gray-800 hover:bg-gray-200"
         }
+
+        return colorMap[colorName] || colorMap.blue;
     }
 
     const getSeatClassName = (seat) => {
@@ -96,7 +98,7 @@ const CinemaSeatBooking = ({
     }
 
     const handleSeatClick = (rowIndex, seatIndex) => {
-
+        const handleClick = seatsPerRow()
     }
 
     const renderSeatSection = (seatRow, startIndex, endIndex) => {
@@ -116,8 +118,17 @@ const CinemaSeatBooking = ({
         )
     }
 
+    const uniqueSeatTypes = Object.entries(seatTypes).map(([type, config], index) => {
+        return {
+            type,
+            color: colors[index % colors.length],
+            ...config
+        };
+    })
+
     return (
         <div className="w-full min-h-screen p-4 bg-gray-50">
+
 
             {/* title */}
             <div className="max-w-6xl mx-auto bg-white rounded-lg shadow-lg p-6">
@@ -128,12 +139,14 @@ const CinemaSeatBooking = ({
                     {subTitle}
                 </p>
 
+
                 {/* screen */}
                 <div className="mb-8">
                     <div className="w-full h-4 bg-gradient-to-r from-gray-300 via-gray-400 to-gray-300
                 rounded mb-2 shadow-inner"/>
                     <p className="text-center text-sm text-gray-500 font-medium">SCREEN</p>
                 </div>
+
 
                 {/* seat map */}
                 <div className="mb-6 overflow-x-auto">
@@ -153,13 +166,27 @@ const CinemaSeatBooking = ({
                         })}
                     </div>
                 </div>
+
+
+                {/* legend */}
+                <div className="flex flex-wrap justify-center gap-6 mb-6 p-4 bg-gray-50">
+                    {uniqueSeatTypes.map((seatType) => {
+                        return (
+                            <div key={seatTypes.type} className="flex items-center">
+                                <div className={`w-6 h-6 border-2 rounded-t-lg mr-2 
+                                ${getColorClass(seatType.color) || "bg-blue-100 border-blue-300"}`}>
+                                </div>
+                                <span className="text-sm">
+                                    {seatType.name}
+                                    ({currency} {seatType.price})
+                                </span>
+                            </div>
+                        )
+                    })}
+                </div>
+                {/* summary */}
+                {/* Book button */}
             </div>
-
-
-
-            {/* legend */}
-            {/* summary */}
-            {/* Book button */}
         </div>
     )
 }
