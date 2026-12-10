@@ -285,7 +285,7 @@ const CinemaSeatBooking = ({
                     onClick={handleBooking}
                     disabled={selectedSeats.length === 0}
                     className={`w-full py-3 px-6 rounded-lg font-bold text-lg transition-all duration-200 ${selectedSeats.length > 0
-                        ? "bg-green-500 hover:bg-green-600 text-white transform hover:scale-105"
+                        ? "bg-green-500 hover:bg-green-600 text-white transform hover:active:scale-95"
                         : "bg-gray-300 border-gray-500 cursor-not-allowed"
                         }`}
                 >
