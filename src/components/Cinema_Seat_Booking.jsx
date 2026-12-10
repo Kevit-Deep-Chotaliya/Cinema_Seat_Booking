@@ -98,7 +98,27 @@ const CinemaSeatBooking = ({
     }
 
     const handleSeatClick = (rowIndex, seatIndex) => {
-        const handleClick = seatsPerRow()
+        const seat = seats[rowIndex] [seatIndex];
+        if (seat.status === "booked") return
+
+        const isCurrentlySelected = seat.selected;
+
+        setSeats((prevSeats) => {
+            return prevSeats.map((row, rIdx) =>
+                row.map((s, sIdx) => {
+                    if (rIdx === rowIndex && sIdx === seatIndex) {
+                        return { ...s, selected: !s.selected }
+                    }
+                    return s;
+                })
+            )
+        })
+
+        if (isCurrentlySelected) {
+            setSelectedSeats((prev) => prev.filter((s) => s.id !== seat.id));
+        } else {
+            setSelectedSeats((prev) => [...prev, seat]);
+        }
     }
 
     const renderSeatSection = (seatRow, startIndex, endIndex) => {
@@ -183,6 +203,16 @@ const CinemaSeatBooking = ({
                             </div>
                         )
                     })}
+
+                    <div className="flex items-center">
+                        <div className="w-6 h-6 bg-green-500 border-2 border-green-600 rounded-t-lg mr-2"></div>
+                        <span className="text-sm">Selected</span>
+                    </div>
+
+                    <div className="flex items-center">
+                        <div className="w-6 h-6 bg-gray-400 border-2 border-gray-500 rounded-t-lg mr-2"></div>
+                        <span className="text-sm">Booked</span>
+                    </div>
                 </div>
                 {/* summary */}
                 {/* Book button */}
